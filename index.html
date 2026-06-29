@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Exam 1: Student Identity Cipher</title>
+    <style>
+        /* Minimalist & Clean Standard Layout */
+        body {
+            background-color: #f8f9fa;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333333;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #999999;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0056b3;
+        }
+
+        /* Standard Native Buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #666666;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            color: #333333;
+        }
+
+        .btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-encrypt {
+            background-color: #0056b3;
+            color: #ffffff;
+            border-color: #004085;
+        }
+
+        .btn-encrypt:hover {
+            background-color: #004085;
+        }
+
+        .btn-decrypt {
+            background-color: #28a745;
+            color: #ffffff;
+            border-color: #1e7e34;
+        }
+
+        .btn-decrypt:hover {
+            background-color: #1e7e34;
+        }
+
+        .error-msg {
+            color: #dc3545;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            min-height: 18px;
+        }
+
+        .output-container {
+            margin-top: 20px;
+        }
+
+        .output-box {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+            background-color: #fdfdfd;
+            font-family: Courier, monospace;
+        }
+
+        .explanation-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f1f3f5;
+            border-radius: 4px;
+            border-left: 4px solid #6c757d;
+        }
+
+        .explanation-box h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .explanation-box p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #555555;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Identity Cipher</h2>
+        
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g., Glenn Angelo Oliva">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="yearLevel">Year Level</label>
+                <input type="text" id="yearLevel" placeholder="e.g., 1">
+            </div>
+            <div class="form-group">
+                <label for="course">Course</label>
+                <input type="text" id="course" placeholder="e.g., BSIT">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="cipherKey">Key (N) — shift 1 to 25</label>
+            <input type="number" id="cipherKey" min="1" max="25" value="3">
+        </div>
+
+        <div class="button-group">
+            <button id="encryptBtn" class="btn btn-encrypt">Encrypt</button>
+            <button id="decryptBtn" class="btn btn-decrypt">Decrypt</button>
+            <button id="clearBtn" class="btn btn-clear">Clear</button>
+        </div>
+
+        <div id="errorMessage" class="error-msg"></div>
+
+        <div class="output-container">
+            <div class="output-box">
+                <label>Input (Combined Plaintext)</label>
+                <textarea id="combinedPlaintext" readonly placeholder="Combined identity text will appear here..."></textarea>
+            </div>
+            <div class="output-box">
+                <label>Output Result</label>
+                <textarea id="cipherOutput" readonly placeholder="Resulting output will appear here..."></textarea>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
